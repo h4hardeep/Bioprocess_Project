@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mass Balance Checker</title>
+    
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AI Mass Balance <span>Checker</span></h1>
+            <p class="subtitle">Professor-Level Evaluation Simulator</p>
+        </header>
+
+        <div class="grid-layout">
+            <!-- Left Panel: Inputs -->
+            <div class="input-panel glass-panel">
+                <div class="input-group">
+                    <label for="scenario-input"><i class="ph ph-flask"></i> Process Scenario</label>
+                    <textarea id="scenario-input" placeholder="e.g., An evaporator receives 1000 kg/hr of 5% NaCl solution. The product is 20% NaCl. What is the amount of water evaporated?"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="attempt-input"><i class="ph ph-pencil-simple"></i> Your Mass Balance Attempt</label>
+                    <textarea id="attempt-input" placeholder="e.g., NaCl in = NaCl out&#10;0.05 * 1000 = 0.20 * P&#10;P = 250 kg/hr&#10;Water evaporated = 1000 - 250 = 750 kg/hr"></textarea>
+                    <div id="attempt-preview" class="input-preview hidden"></div>
+                </div>
+
+                <button id="check-btn">
+                    <span>Check My Answer</span>
+                    <i class="ph ph-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Right Panel: Results -->
+            <div class="results-panel glass-panel" id="results-container">
+                <div id="empty-state" class="empty-state">
+                    <i class="ph ph-robot"></i>
+                    <p>Enter a scenario and your attempt, then click check to get AI feedback.</p>
+                </div>
+
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p id="loading-text">Analyzing your equations...</p>
+                </div>
+
+                <div id="report-content" class="report-content hidden">
+                    <div class="verdict-header" id="verdict-badge">
+                        <i id="verdict-icon" class="ph ph-check-circle"></i>
+                        <h2 id="verdict-text">CORRECT</h2>
+                        <div class="score" id="score-text">100/100</div>
+                    </div>
+
+                    <div class="feedback-section errors-section hidden" id="errors-container">
+                        <h3><i class="ph ph-warning"></i> Errors Found</h3>
+                        <ul id="errors-list"></ul>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3><i class="ph ph-brain"></i> AI Reasoning</h3>
+                        <p id="reasoning-text"></p>
+                    </div>
+
+                    <div class="feedback-section">
+                        <h3><i class="ph ph-graduation-cap"></i> Correct Solution</h3>
+                        <div id="solution-text" class="solution-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
